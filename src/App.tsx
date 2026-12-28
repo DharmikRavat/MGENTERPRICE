@@ -10,6 +10,7 @@ import { ProjectsSection } from './components/ProjectsSection'
 import { ProcessSection } from './components/ProcessSection'
 import { ContactSection } from './components/ContactSection'
 import { Footer } from './components/Footer'
+import { WhatsAppFloat } from './components/WhatsAppFloat'
 
 export default function App() {
   const [showIntro, setShowIntro] = useState(true)
@@ -96,6 +97,7 @@ export default function App() {
         </main>
 
         <Footer />
+        <WhatsAppFloat />
       </div>
     </MotionConfig>
   )

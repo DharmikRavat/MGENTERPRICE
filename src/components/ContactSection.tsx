@@ -2,8 +2,9 @@ import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { CheckCircle2, ExternalLink, Mail, MapPin, Phone, Send } from 'lucide-react'
+import { CheckCircle2, ExternalLink, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react'
 import { COMPANY, PRODUCTS, SERVICES } from '@/data/siteData'
+import { buildWhatsAppUrl } from './WhatsAppFloat'
 import { Button } from './ui/button'
 
 const contactSchema = z.object({
@@ -65,6 +66,20 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
     return `mailto:${COMPANY.email}?subject=${subject}&body=${body}`
   }
 
+  const buildEnquiryWhatsAppHref = (data: ContactFormData) => {
+    const msg = [
+      '*New Project Enquiry — M.G. ENTERPRISE*',
+      `Name: ${data.name}`,
+      `Phone: ${data.phone}`,
+      `Email: ${data.email}`,
+      `Company: ${data.company || 'N/A'}`,
+      `Service / Product: ${data.service}`,
+      '',
+      `Project Details: ${data.details}`,
+    ].join('\n')
+    return buildWhatsAppUrl(msg)
+  }
+
   return (
     <section id="contact" className="relative overflow-hidden bg-[#0c0f14] py-24 sm:py-32">
       <div
@@ -109,6 +124,22 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     </span>
                   </a>
                 ))}
+                <a
+                  href={buildWhatsAppUrl(
+                    'Hello M.G. ENTERPRISE, I would like to enquire about Fire Safety, Security & Communication Systems.'
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between rounded-xl border border-[#25D366]/35 bg-[#25D366]/10 px-4 py-3.5 text-base font-semibold text-white transition hover:border-[#25D366] hover:bg-[#25D366]/20"
+                >
+                  <span className="inline-flex items-center gap-2.5">
+                    <MessageCircle className="h-5 w-5 text-[#25D366]" />
+                    <span>{COMPANY.whatsapp.display}</span>
+                  </span>
+                  <span className="rounded-md bg-[#25D366]/20 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#25D366]">
+                    WhatsApp
+                  </span>
+                </a>
               </div>
             </div>
 
@@ -193,6 +224,15 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                   </div>
 
                   <div className="mt-6 flex flex-wrap gap-3">
+                    <a
+                      href={buildEnquiryWhatsAppHref(submitted)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-12 items-center gap-2 rounded-lg bg-[#25D366] px-6 text-sm font-semibold text-[#08120c] shadow-[0_0_24px_rgba(37,211,102,0.3)] transition hover:bg-[#32e073]"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      <span>Share on WhatsApp</span>
+                    </a>
                     <a
                       href={buildMailtoHref(submitted)}
                       className="inline-flex h-12 items-center gap-2 rounded-lg bg-[#E52B24] px-6 text-sm font-semibold text-white transition hover:bg-[#ff3b33]"

@@ -1,6 +1,7 @@
 import React from 'react'
-import { Mail, MapPin, Phone } from 'lucide-react'
+import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { COMPANY, NAV_LINKS, SERVICES } from '@/data/siteData'
+import { buildWhatsAppUrl } from './WhatsAppFloat'
 
 export function Footer() {
   const scrollTo = (href: string) => {
@@ -93,6 +94,17 @@ export function Footer() {
                   <span>{p.display}</span>
                 </a>
               ))}
+              <a
+                href={buildWhatsAppUrl(
+                  'Hello M.G. ENTERPRISE, I would like to enquire about your Fire Safety, Security & Communication Systems.'
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2.5 text-[#25D366] transition hover:text-[#4ef088]"
+              >
+                <MessageCircle className="h-4 w-4 shrink-0" />
+                <span>WhatsApp: {COMPANY.whatsapp.display}</span>
+              </a>
               <a
                 href={`mailto:${COMPANY.email}`}
                 className="flex items-center gap-2.5 break-all transition hover:text-white"

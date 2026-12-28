@@ -80,6 +80,10 @@ export const COMPANY = {
     { display: '+91 90333 30414', href: 'tel:+919033330414', wa: '919033330414' },
     { display: '+91 88660 80414', href: 'tel:+918866080414', wa: '918866080414' },
   ],
+  whatsapp: {
+    number: '919033330414',
+    display: '+91 90333 30414',
+  },
   email: 'mgenterprise185@gmail.com',
   addressLines: [
     'Ground Floor, Pragati Building,',

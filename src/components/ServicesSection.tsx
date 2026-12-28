@@ -1,7 +1,8 @@
 import React, { useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, CheckCircle2, Layers, Shield, X } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, Layers, MessageCircle, Shield, X } from 'lucide-react'
 import { BRAND_PARTNERS, SERVICES, type ServiceItem } from '@/data/siteData'
+import { buildWhatsAppUrl } from './WhatsAppFloat'
 import { Button } from './ui/button'
 import { cn } from '@/lib/utils'
 
@@ -337,6 +338,17 @@ export function ServicesSection({ onEnquireService }: ServicesSectionProps) {
                       <span>Request Consultation</span>
                       <ArrowUpRight className="h-4 w-4" />
                     </Button>
+                    <a
+                      href={buildWhatsAppUrl(
+                        `Hello M.G. ENTERPRISE, I would like to enquire about *${selected.title}*.`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-12 items-center gap-2 rounded-lg border border-[#25D366]/45 bg-[#25D366]/15 px-6 text-sm font-semibold text-[#25D366] transition hover:bg-[#25D366] hover:text-[#08120c]"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      <span>WhatsApp Enquiry</span>
+                    </a>
                     <Button
                       variant="secondary"
                       size="lg"

@@ -7,6 +7,7 @@ import {
   DoorOpen,
   Gauge,
   Lightbulb,
+  MessageCircle,
   MessageSquarePlus,
   PhoneCall,
   Radio,
@@ -15,6 +16,7 @@ import {
   Zap,
 } from 'lucide-react'
 import { PRODUCTS, type ProductItem } from '@/data/siteData'
+import { buildWhatsAppUrl } from './WhatsAppFloat'
 import { cn } from '@/lib/utils'
 
 interface ProductsSectionProps {
@@ -181,15 +183,27 @@ export function ProductsSection({ onEnquireProduct }: ProductsSectionProps) {
                 </p>
               </div>
 
-              <div className="mt-auto pt-5">
+              <div className="mt-auto flex items-center gap-2 pt-5">
                 <button
                   type="button"
                   onClick={() => onEnquireProduct(product.name)}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-white/12 bg-white/5 px-3.5 py-2.5 text-xs font-semibold text-white transition hover:border-[#E52B24] hover:bg-[#E52B24] cursor-pointer"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-white/12 bg-white/5 px-3 py-2.5 text-xs font-semibold text-white transition hover:border-[#E52B24] hover:bg-[#E52B24] cursor-pointer"
                 >
                   <MessageSquarePlus className="h-3.5 w-3.5" />
-                  <span>Enquire for Specs &amp; Quote</span>
+                  <span>Enquire</span>
                 </button>
+                <a
+                  href={buildWhatsAppUrl(
+                    `Hello M.G. ENTERPRISE, I would like specs and a quotation for: *${product.name}* (${product.code}).`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={`Enquire about ${product.name} on WhatsApp`}
+                  aria-label={`Enquire about ${product.name} on WhatsApp`}
+                  className="inline-flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-lg border border-[#25D366]/35 bg-[#25D366]/10 text-[#25D366] transition hover:border-[#25D366] hover:bg-[#25D366] hover:text-[#08120c]"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                </a>
               </div>
             </motion.div>
           ))}
