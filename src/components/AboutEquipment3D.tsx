@@ -1,7 +1,20 @@
-import React, { useRef } from 'react'
+import React, { Component, useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { ContactShadows, Environment, OrbitControls } from '@react-three/drei'
+import { ContactShadows, Environment, Lightformer, OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
+
+class AboutErrorBoundary extends Component<
+  { children: React.ReactNode; fallback: React.ReactNode },
+  { hasError: boolean }
+> {
+  state = { hasError: false }
+  static getDerivedStateFromError() {
+    return { hasError: true }
+  }
+  render() {
+    return this.state.hasError ? this.props.fallback : this.props.children
+  }
+}
 
 function SafetyEquipmentAssembly() {
   const groupRef = useRef<THREE.Group>(null)
@@ -123,29 +136,46 @@ function SafetyEquipmentAssembly() {
 }
 
 export function AboutEquipment3D() {
-  return (
-    <div className="relative h-[420px] w-full sm:h-[480px]">
-      <div
-        className="pointer-events-none absolute inset-6 rounded-full blur-[90px]"
-        style={{ background: 'radial-gradient(circle, rgba(229,43,36,0.22) 0%, rgba(255,107,33,0.12) 45%, transparent 75%)' }}
+  const fallback = (
+    <div className="flex h-[380px] items-center justify-center p-6 sm:h-[440px]">
+      <img
+        src="/assets/equipment/fire-alarm-panels.png"
+        alt="Fire Alarm Control Panels & Detection Equipment"
+        className="max-h-full w-auto object-contain drop-shadow-[0_24px_40px_rgba(0,0,0,0.6)]"
+        loading="lazy"
       />
-      <Canvas
-        dpr={[1, 1.75]}
-        camera={{ position: [0, 0.9, 5.1], fov: 38 }}
-        gl={{ antialias: true, alpha: true }}
-      >
-        <ambientLight intensity={0.45} />
-        <directionalLight position={[5, 6, 5]} intensity={1.15} color="#ffffff" />
-        <pointLight position={[-4, 2, 3]} intensity={12} color="#E52B24" distance={10} />
-        <pointLight position={[4, 1, 2]} intensity={8} color="#FF6B21" distance={9} />
-        <SafetyEquipmentAssembly />
-        <ContactShadows position={[0, -1.32, 0]} opacity={0.45} scale={6} blur={2.4} far={4} />
-        <Environment preset="city" />
-        <OrbitControls enableZoom={false} enablePan={false} autoRotate={false} />
-      </Canvas>
-      <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-[#080A0D]/75 px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-[#A7ADB5] backdrop-blur-md">
-        Drag to Rotate 3D Equipment
-      </div>
     </div>
+  )
+
+  return (
+    <AboutErrorBoundary fallback={fallback}>
+      <div className="relative h-[420px] w-full sm:h-[480px]">
+        <div
+          className="pointer-events-none absolute inset-6 rounded-full blur-[90px]"
+          style={{ background: 'radial-gradient(circle, rgba(229,43,36,0.22) 0%, rgba(255,107,33,0.12) 45%, transparent 75%)' }}
+        />
+        <Canvas
+          dpr={[1, 1.75]}
+          camera={{ position: [0, 0.9, 5.1], fov: 38 }}
+          gl={{ antialias: true, alpha: true }}
+        >
+          <ambientLight intensity={0.45} />
+          <directionalLight position={[5, 6, 5]} intensity={1.15} color="#ffffff" />
+          <pointLight position={[-4, 2, 3]} intensity={12} color="#E52B24" distance={10} />
+          <pointLight position={[4, 1, 2]} intensity={8} color="#FF6B21" distance={9} />
+          <SafetyEquipmentAssembly />
+          <ContactShadows position={[0, -1.32, 0]} opacity={0.45} scale={6} blur={2.4} far={4} />
+          <Environment resolution={128} frames={1}>
+            <Lightformer form="rect" intensity={2.0} position={[0, 8, 2]} rotation={[Math.PI / 2, 0, 0]} scale={[10, 10, 1]} color="#eef3f8" />
+            <Lightformer form="rect" intensity={2.4} position={[-6, 3, 4]} rotation={[0, Math.PI / 3, 0]} scale={[6, 6, 1]} color="#E52B24" />
+            <Lightformer form="rect" intensity={2.0} position={[6, 3, 4]} rotation={[0, -Math.PI / 3, 0]} scale={[6, 6, 1]} color="#FF6B21" />
+          </Environment>
+          <OrbitControls enableZoom={false} enablePan={false} autoRotate={false} />
+        </Canvas>
+        <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-[#080A0D]/75 px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-[#A7ADB5] backdrop-blur-md">
+          Drag to Rotate 3D Equipment
+        </div>
+      </div>
+    </AboutErrorBoundary>
   )
 }

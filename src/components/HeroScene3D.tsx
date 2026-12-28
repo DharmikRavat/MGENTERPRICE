@@ -1,6 +1,6 @@
 import React, { Component, useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { Environment, Float } from '@react-three/drei'
+import { Environment, Float, Lightformer } from '@react-three/drei'
 import * as THREE from 'three'
 
 function IndustrialBuilding() {
@@ -57,11 +57,12 @@ function IndustrialBuilding() {
       <mesh position={[0.4, 1.85, 1.72]}>
         <boxGeometry args={[4.75, 3.15, 0.04]} />
         <meshPhysicalMaterial
-          color="#0a121b"
+          color="#0a131e"
           roughness={0.08}
-          metalness={0.35}
-          transmission={0.38}
-          opacity={0.78}
+          metalness={0.72}
+          clearcoat={1}
+          clearcoatRoughness={0.06}
+          opacity={0.62}
           transparent
         />
       </mesh>
@@ -256,7 +257,11 @@ function IndustrialBuilding() {
       <pointLight position={[3.6, 2.2, 4.2]} intensity={10} color="#FF6B21" distance={11} />
       <pointLight position={[2.2, 1.6, 3.0]} intensity={3.2} color="#009846" distance={6} />
       <fog attach="fog" args={['#080A0D', 9, 22]} />
-      <Environment preset="night" />
+      <Environment resolution={128} frames={1}>
+        <Lightformer form="rect" intensity={1.6} position={[-6, 6, 4]} rotation={[0, Math.PI / 4, 0]} scale={[8, 4, 1]} color="#cbd8ea" />
+        <Lightformer form="rect" intensity={2.2} position={[6, 3, 5]} rotation={[0, -Math.PI / 3, 0]} scale={[6, 4, 1]} color="#ff7f50" />
+        <Lightformer form="ring" intensity={1.8} position={[-3, 5, 6]} scale={4} color="#E52B24" />
+      </Environment>
     </group>
   )
 }

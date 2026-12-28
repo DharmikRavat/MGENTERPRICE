@@ -1,6 +1,19 @@
-import React, { useMemo, useRef } from 'react'
+import React, { Component, useMemo, useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
+
+class BackdropErrorBoundary extends Component<
+  { children: React.ReactNode },
+  { hasError: boolean }
+> {
+  state = { hasError: false }
+  static getDerivedStateFromError() {
+    return { hasError: true }
+  }
+  render() {
+    return this.state.hasError ? null : this.props.children
+  }
+}
 
 function CinematicParticles({ phaseRef }: { phaseRef: React.MutableRefObject<number> }) {
   const pointsRef = useRef<THREE.Points>(null)
@@ -132,14 +145,16 @@ export function LogoBackdrop3D({ phase }: { phase: number }) {
   phaseRef.current = phase
 
   return (
-    <div className="pointer-events-none absolute inset-0">
-      <Canvas
-        dpr={[1, 1.75]}
-        camera={{ position: [0, 0, 10], fov: 45 }}
-        gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-      >
-        <CinematicParticles phaseRef={phaseRef} />
-      </Canvas>
-    </div>
+    <BackdropErrorBoundary>
+      <div className="pointer-events-none absolute inset-0">
+        <Canvas
+          dpr={[1, 1.75]}
+          camera={{ position: [0, 0, 10], fov: 45 }}
+          gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+        >
+          <CinematicParticles phaseRef={phaseRef} />
+        </Canvas>
+      </div>
+    </BackdropErrorBoundary>
   )
 }
